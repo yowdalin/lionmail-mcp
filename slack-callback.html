@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><title>Finishing Slack sign-in</title>
+<style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;max-width:640px;margin:64px auto;padding:0 20px;color:#1d1d1f}</style></head>
+<body>
+<h2 id="msg">Finishing Slack sign-in…</h2>
+<script>
+  // Hands the OAuth result to the extension listening on this computer (127.0.0.1 only).
+  (function () {
+    var p = new URLSearchParams(location.search);
+    var m = (p.get('state') || '').match(/^(\d{4,5})\.[A-Za-z0-9_-]{8,64}$/);
+    if (!m || Number(m[1]) < 1024 || Number(m[1]) > 65535) {
+      document.getElementById('msg').textContent = 'This link is not a valid Slack sign-in response.';
+      return;
+    }
+    location.replace('http://127.0.0.1:' + m[1] + '/?' + p.toString());
+  })();
+</script>
+</body>
+</html>
